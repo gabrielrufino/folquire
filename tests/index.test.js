@@ -1,7 +1,5 @@
 const { join } = require('path');
 
-const { faker } = require('@faker-js/faker');
-
 const folquire = require('../src');
 
 describe('#Folquire module', () => {
@@ -29,32 +27,20 @@ describe('#Folquire module', () => {
     });
   });
 
-  describe('Parameter \'folder\'', () => {
-    expect(() => {
-      folquire(faker.helpers.arrayElement([
-        faker.datatype.array(),
-        faker.datatype.boolean(),
-        faker.datatype.number(),
-      ]));
-    }).toThrowError(new TypeError('Folder must be a string'));
+  test('Should reject a non-string folder before starting async work', () => {
+    expect(() => folquire(123, { async: true }))
+      .toThrowError(new TypeError('Folder must be a string'));
   });
 
-  describe('Parameter \'async\'', () => {
-    expect(() => {
-      folquire(faker.datatype.string(), {
-        async: faker.helpers.arrayElement([
-          faker.datatype.array(),
-          faker.datatype.string(),
-          faker.datatype.number(),
-        ]),
-      });
-    }).toThrowError(new TypeError('Async must be a boolean'));
+  test('Should reject a non-boolean async option', () => {
+    expect(() => folquire(__dirname, { async: 'true' }))
+      .toThrowError(new TypeError('Async must be a boolean'));
   });
 
   describe('Parameter \'ignore\'', () => {
     test('Should throw an error when \'ignore\' is not an array', () => {
       expect(() => {
-        folquire(join(__dirname, 'folder'), { ignore: 123 });
+        folquire(join(__dirname, 'folder'), { async: true, ignore: 123 });
       }).toThrowError(new TypeError('Ignore must be an array'));
     });
 
