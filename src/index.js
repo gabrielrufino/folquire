@@ -11,6 +11,8 @@ const mapModules = require('./helpers/map-modules');
  * @param {Boolean} [options.async=false] - Use async mode
  * @param {Array} [options.ignore=[]] - List of files to ignore
  * @returns {Object|Promise<Object>}
+ * @throws {TypeError} If folder is not a string, options.async is not a boolean,
+ * or options.ignore is not an array. Arguments are checked before any asynchronous work.
  */
 module.exports = (folder, { async = false, ignore = [] } = {}) => {
   if (typeof folder !== 'string') {
